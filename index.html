@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLUE HACKER HUB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+ --bg:#050910;
+ --panel:#0a1421;
+ --panel2:#0d1b2b;
+ --blue:#00bfff;
+ --blue2:#087cff;
+ --text:#d8efff;
+ --muted:#64839a;
+ --border:rgba(0,191,255,.18);
+ --glow:0 0 20px rgba(0,191,255,.16);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:'JetBrains Mono',monospace;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before {
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:
+ linear-gradient(rgba(0,191,255,.025) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,191,255,.025) 1px,transparent 1px);
+ background-size:35px 35px;
+ z-index:-1;
+}
+
+#matrix {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ opacity:.12;
+ z-index:-1;
+}
+
+/* HEADER */
+
+.header {
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 30px;
+ border-bottom:1px solid var(--border);
+ background:rgba(5,12,22,.92);
+ position:sticky;
+ top:0;
+ z-index:10;
+ backdrop-filter:blur(15px);
+}
+
+.brand {
+ font-family:Orbitron;
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:var(--blue);
+ text-shadow:0 0 15px var(--blue);
+}
+
+.brand span {color:white}
+
+.header-right {
+ display:flex;
+ align-items:center;
+ gap:20px;
+ font-size:12px;
+ color:var(--muted);
+}
+
+.online {
+ color:#00ffa6;
+}
+
+.dot {
+ display:inline-block;
+ width:7px;
+ height:7px;
+ background:#00ffa6;
+ border-radius:50%;
+ box-shadow:0 0 10px #00ffa6;
+ margin-right:7px;
+}
+
+/* LAYOUT */
+
+.layout {
+ display:flex;
+ min-height:calc(100vh - 75px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+ width:230px;
+ flex-shrink:0;
+ padding:25px 14px;
+ background:rgba(7,16,27,.95);
+ border-right:1px solid var(--border);
+ transition:.3s;
+}
+
+.nav-label {
+ color:#41657e;
+ font-size:10px;
+ letter-spacing:2px;
+ padding:15px 12px;
+}
+
+.nav-item {
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:14px 13px;
+ margin:5px 0;
+ border:1px solid transparent;
+ border-radius:5px;
+ color:#7292a9;
+ font-size:12px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.nav-item:hover {
+ color:white;
+ background:rgba(0,191,255,.07);
+ border-color:var(--border);
+ transform:translateX(3px);
+}
+
+.nav-item.active {
+ color:var(--blue);
+ background:rgba(0,191,255,.1);
+ border-color:rgba(0,191,255,.4);
+ box-shadow:inset 3px 0 var(--blue),var(--glow);
+}
+
+.nav-icon {
+ font-size:18px;
+ width:22px;
+ text-align:center;
+}
+
+/* MAIN */
+
+.main {
+ flex:1;
+ min-width:0;
+ padding:30px;
+}
+
+.page-header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:28px;
+ gap:15px;
+}
+
+.page-title {
+ font-family:Orbitron;
+ font-size:19px;
+ letter-spacing:1px;
+}
+
+.page-title span {color:var(--blue)}
+
+.subtitle {
+ font-size:11px;
+ color:var(--muted);
+ margin-top:9px;
+}
+
+.clock {
+ color:var(--blue);
+ font-size:13px;
+}
+
+/* CARDS */
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+}
+
+.card {
+ background:linear-gradient(145deg,#0c1a2a,#08111d);
+ border:1px solid var(--border);
+ padding:20px;
+ border-radius:5px;
+ position:relative;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:after {
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:100%;
+ height:1px;
+ background:var(--blue);
+ box-shadow:0 0 15px var(--blue);
+ transition:.5s;
+}
+
+.card:hover {
+ border-color:var(--blue);
+ transform:translateY(-4px);
+ box-shadow:var(--glow);
+}
+
+.card:hover:after {left:0}
+
+.card-label {
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.card-value {
+ font-family:Orbitron;
+ font-size:24px;
+ color:var(--blue);
+ margin:15px 0 8px;
+}
+
+.card-info {
+ color:#4c758e;
+ font-size:10px;
+}
+
+.card-icon {
+ position:absolute;
+ right:17px;
+ top:17px;
+ font-size:20px;
+ opacity:.7;
+}
+
+/* PANELS */
+
+.panel {
+ margin-top:20px;
+ background:rgba(8,19,32,.92);
+ border:1px solid var(--border);
+ border-radius:5px;
+ overflow:hidden;
+}
+
+.panel-header {
+ display:flex;
+ justify-content:space-between;
+ padding:15px 18px;
+ border-bottom:1px solid var(--border);
+ color:var(--blue);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.panel-body {padding:20px}
+
+.content-grid {
+ display:grid;
+ grid-template-columns:1.4fr 1fr;
+ gap:20px;
+}
+
+/* TERMINAL */
+
+.terminal {
+ min-height:270px;
+ color:#8ec9e8;
+ font-size:11px;
+ line-height:2;
+}
+
+.terminal-line {word-break:break-word}
+
+.terminal-line span {color:#00d9ff}
+
+.terminal-input {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-top:10px;
+}
+
+.terminal-input b {color:#00ffa6}
+
+.terminal-input input {
+ flex:1;
+ min-width:0;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ font:inherit;
+ caret-color:var(--blue);
+}
+
+.terminal-input input:focus {outline:none}
+
+/* MODULES */
+
+.module {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 0;
+ border-bottom:1px solid rgba(0,191,255,.08);
+ font-size:11px;
+ gap:10px;
+}
+
+.module:last-child {border:0}
+
+.module-name {
+ color:#a8cce0;
+}
+
+.tag {
+ font-size:9px;
+ padding:5px 8px;
+ border:1px solid rgba(0,255,166,.3);
+ color:#00ffa6;
+ background:rgba(0,255,166,.06);
+}
+
+.tag.off {
+ color:#7893a4;
+ border-color:#345063;
+ background:transparent;
+}
+
+.action {
+ border:1px solid var(--blue);
+ background:rgba(0,191,255,.08);
+ color:var(--blue);
+ padding:9px 14px;
+ font-family:inherit;
+ font-size:10px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.action:hover {
+ background:var(--blue);
+ color:#00111e;
+ box-shadow:0 0 15px var(--blue);
+}
+
+/* PAGE VIEWS */
+
+.view {display:none;animation:appear .3s ease}
+.view.active {display:block}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(8px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+/* PROGRESS */
+
+.progress {
+ height:5px;
+ background:#122638;
+ margin-top:12px;
+ overflow:hidden;
+}
+
+.progress span {
+ display:block;
+ height:100%;
+ background:linear-gradient(90deg,#087cff,#00dfff);
+ box-shadow:0 0 10px var(--blue);
+}
+
+/* SETTINGS */
+
+.setting-row {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ padding:17px 0;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
+input[type=checkbox] {
+ accent-color:var(--blue);
+ width:17px;
+ height:17px;
+ cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer {
+ margin-top:30px;
+ padding-top:18px;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ color:#42637a;
+ font-size:9px;
+ gap:10px;
+}
+
+/* MOBILE */
+
+.mobile-toggle {
+ display:none;
+ background:none;
+ color:var(--blue);
+ border:1px solid var(--border);
+ padding:8px 12px;
+ cursor:pointer;
+ font-size:18px;
+}
+
+@media(max-width:950px) {
+ .grid {grid-template-columns:repeat(2,1fr)}
+ .content-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:650px) {
+ .header {padding:0 15px;height:65px}
+ .brand {font-size:15px}
+ .header-right {gap:8px;font-size:9px}
+ .mobile-toggle {display:block}
+ .sidebar {
+  position:fixed;
+  top:65px;
+  bottom:0;
+  left:-245px;
+  z-index:20;
+  width:230px;
+  transition:.3s;
+ }
+ .sidebar.open {left:0}
+ .main {padding:20px 14px}
+ .grid {grid-template-columns:1fr 1fr;gap:9px}
+ .card {padding:14px}
+ .card-value {font-size:18px}
+ .page-title {font-size:15px}
+ .clock {font-size:10px}
+ .footer {flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header class="header">
+
+ <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+ <div class="brand">BLUE<span>HACKER</span>_HUB</div>
+
+ <div class="header-right">
+  <span class="online"><i class="dot"></i>SYSTEM ONLINE</span>
+  <span id="clock">00:00:00</span>
+ </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="nav-label">// MAIN SYSTEM</div>
+
+ <div class="nav-item active" data-view="dashboard">
+  <span class="nav-icon">⌘</span> Dashboard
+ </div>
+
+ <div class="nav-item" data-view="terminal">
+  <span class="nav-icon">⌨</span> Terminal
+ </div>
+
+ <div class="nav-item" data-view="modules">
+  <span class="nav-icon">◈</span> Modules
+ </div>
+
+ <div class="nav-item" data-view="network">
+  <span class="nav-icon">⌁</span> Network
+ </div>
+
+ <div class="nav-label">// CONFIGURATION</div>
+
+ <div class="nav-item" data-view="settings">
+  <span class="nav-icon">⚙</span> Settings
+ </div>
+
+ <div class="nav-item" data-view="about">
+  <span class="nav-icon">ⓘ</span> About
+ </div>
+
+ <div class="nav-label">// CONNECTION</div>
+
+ <div style="padding:14px;font-size:10px;color:#00ffa6">
+  ● LOCAL SESSION ACTIVE
+ </div>
+
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<section class="view active" id="dashboard">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">SYSTEM <span>DASHBOARD</span></h1>
+   <p class="subtitle">// Welcome back, operator.</p>
+  </div>
+  <div class="clock" id="date"></div>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="card-icon">◈</div>
+   <div class="card-label">SYSTEM STATUS</div>
+   <div class="card-value" style="font-size:19px">ONLINE</div>
+   <div class="card-info">All systems operational</div>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">⚡</div>
+   <div class="card-label">CPU USAGE</div>
+   <div class="card-value">24%</div>
+   <div class="card-info">Demo visualization</div>
+   <div class="progress"><span style="width:24%"></span></div>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">▣</div>
+   <div class="card-label">MEMORY</div>
+   <div class="card-value">42%</div>
+   <div class="card-info">Demo visualization</div>
+   <div class="progress"><span style="width:42%"></span></div>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">⌁</div>
+   <div class="card-label">CONNECTION</div>
+   <div class="card-value">STABLE</div>
+   <div class="card-info">Local interface</div>
+  </div>
+
+ </div>
+
+ <div class="content-grid">
+
+  <div class="panel">
+   <div class="panel-header">
+    <span>TERMINAL OUTPUT</span>
+    <span>● LIVE DEMO</span>
+   </div>
+
+   <div class="panel-body">
+    <div class="terminal" id="dashboardTerminal">
+     <div class="terminal-line"><span>[SYSTEM]</span> Initializing BLUE HACKER HUB...</div>
+     <div class="terminal-line"><span>[OK]</span> Interface loaded successfully.</div>
+     <div class="terminal-line"><span>[OK]</span> UI modules initialized.</div>
+     <div class="terminal-line"><span>[INFO]</span> Waiting for operator...</div>
+    </div>
+    <button class="action" onclick="navigate('terminal')">OPEN TERMINAL →</button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-header">
+    <span>ACTIVE MODULES</span>
+    <span>03 / 05</span>
+   </div>
+   <div class="panel-body">
+    <div class="module"><span class="module-name">Core Engine</span><span class="tag">ACTIVE</span></div>
+    <div class="module"><span class="module-name">Interface</span><span class="tag">ACTIVE</span></div>
+    <div class="module"><span class="module-name">Security UI</span><span class="tag">ACTIVE</span></div>
+    <div class="module"><span class="module-name">Scanner Demo</span><span class="tag off">IDLE</span></div>
+    <div class="module"><span class="module-name">Data Monitor</span><span class="tag off">IDLE</span></div>
+   </div>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- TERMINAL -->
+
+<section class="view" id="terminal">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">SYSTEM <span>TERMINAL</span></h1>
+   <p class="subtitle">// Interactive local command simulator.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-header">
+   <span>ROOT@BLUEHUB:~</span>
+   <span>LOCAL TERMINAL</span>
+  </div>
+
+  <div class="panel-body">
+
+   <div class="terminal" id="terminalOutput">
+    <div><span>[BOOT]</span> BLUE HACKER HUB TERMINAL v1.0</div>
+    <div><span>[INFO]</span> Type "help" to view available commands.</div>
+   </div>
+
+   <form class="terminal-input" id="terminalForm">
+    <b>root@bluehub:~$</b>
+    <input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Enter command...">
+   </form>
+
+  </div>
+ </div>
+
+</section>
+
+<!-- MODULES -->
+
+<section class="view" id="modules">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">SYSTEM <span>MODULES</span></h1>
+   <p class="subtitle">// Manage interface components.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-header">MODULE MANAGER</div>
+  <div class="panel-body" id="moduleList">
+
+   <div class="module">
+    <span class="module-name">Core Engine</span>
+    <button class="action" onclick="toggleModule(this)">DISABLE</button>
+   </div>
+
+   <div class="module">
+    <span class="module-name">Matrix Background</span>
+    <button class="action" onclick="toggleModule(this)">DISABLE</button>
+   </div>
+
+   <div class="module">
+    <span class="module-name">Terminal Interface</span>
+    <button class="action" onclick="toggleModule(this)">DISABLE</button>
+   </div>
+
+   <div class="module">
+    <span class="module-name">Network Visualizer</span>
+    <button class="action" onclick="toggleModule(this)">DISABLE</button>
+   </div>
+
+   <div class="module">
+    <span class="module-name">Notification System</span>
+    <button class="action" onclick="toggleModule(this)">DISABLE</button>
+   </div>
+
+  </div>
+ </div>
+
+</section>
+
+<!-- NETWORK -->
+
+<section class="view" id="network">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">NETWORK <span>MONITOR</span></h1>
+   <p class="subtitle">// Local network visualization.</p>
+  </div>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="card-label">NETWORK STATUS</div>
+   <div class="card-value" style="font-size:19px">LOCAL</div>
+   <div class="card-info">Browser environment</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">CONNECTION TYPE</div>
+   <div class="card-value" style="font-size:19px" id="networkType">UNKNOWN</div>
+   <div class="card-info">Browser reported</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">CONNECTION</div>
+   <div class="card-value" style="font-size:19px" id="networkState">CHECKING</div>
+   <div class="card-info">Online state</div>
+  </div>
+
+  <div class="card">
+   <div class="card-label">PING</div>
+   <div class="card-value" style="font-size:19px">N/A</div>
+   <div class="card-info">No server configured</div>
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <div class="panel-header">NETWORK INFORMATION</div>
+  <div class="panel-body">
+   <p class="subtitle" id="networkInfo">Loading browser network information...</p>
+   <br>
+   <button class="action" onclick="updateNetwork()">REFRESH STATUS</button>
+  </div>
+ </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="view" id="settings">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">SYSTEM <span>SETTINGS</span></h1>
+   <p class="subtitle">// Customize your experience.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-header">INTERFACE CONFIGURATION</div>
+
+  <div class="panel-body">
+
+   <div class="setting-row">
+    <span>Matrix Background</span>
+    <input type="checkbox" checked onchange="setMatrix(this.checked)">
+   </div>
+
+   <div class="setting-row">
+    <span>Neon Glow Effects</span>
+    <input type="checkbox" checked onchange="document.documentElement.style.setProperty('--glow',this.checked?'0 0 20px rgba(0,191,255,.16)':'none')">
+   </div>
+
+   <div class="setting-row">
+    <span>Scanline Effect</span>
+    <input type="checkbox" onchange="toggleScanline(this.checked)">
+   </div>
+
+   <div class="setting-row">
+    <span>Reset Interface</span>
+    <button class="action" onclick="resetSettings()">RESET</button>
+   </div>
+
+  </div>
+ </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="view" id="about">
+
+ <div class="page-header">
+  <div>
+   <h1 class="page-title">ABOUT <span>SYSTEM</span></h1>
+   <p class="subtitle">// Project information.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-header">BLUE HACKER HUB</div>
+  <div class="panel-body" style="line-height:2.2;font-size:12px">
+   <p>Version: 1.0.0</p>
+   <p>Framework: Vanilla HTML / CSS / JavaScript</p>
+   <p>Theme: Blue Cyberpunk</p>
+   <p>Interface: Responsive Hub</p>
+   <p>Mode: Local Demo</p>
+   <br>
+   <p style="color:var(--blue)">SYSTEM DESIGNED FOR CUSTOMIZATION.</p>
+  </div>
+ </div>
+
+</section>
+
+<footer class="footer">
+ <span>BLUE HACKER HUB © 2026</span>
+ <span>SECURE UI • LOCAL DEMO • VERSION 1.0</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+const navItems = document.querySelectorAll('.nav-item');
+
+function navigate(page) {
+ navItems.forEach(item => {
+  item.classList.toggle('active',item.dataset.view===page);
+ });
+
+ document.querySelectorAll('.view').forEach(view => {
+  view.classList.toggle('active',view.id===page);
+ });
+
+ document.getElementById('sidebar').classList.remove('open');
+}
+
+navItems.forEach(item => {
+ item.addEventListener('click',()=>{
+  navigate(item.dataset.view);
+ });
+});
+
+function toggleSidebar() {
+ document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* CLOCK */
+
+function updateClock() {
+ const now = new Date();
+
+ document.getElementById('clock').textContent =
+ now.toLocaleTimeString('vi-VN');
+
+ document.getElementById('date').textContent =
+ now.toLocaleDateString('vi-VN');
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+/* TERMINAL */
+
+const terminal = document.getElementById('terminalOutput');
+const form = document.getElementById('terminalForm');
+const input = document.getElementById('commandInput');
+
+function print(text) {
+ const line = document.createElement('div');
+ line.className='terminal-line';
+ line.textContent=text;
+ terminal.appendChild(line);
+ terminal.scrollTop=terminal.scrollHeight;
+}
+
+const commands = {
+ help:()=>{
+  print('Available commands:');
+  print('help     - Show commands');
+  print('clear    - Clear terminal');
+  print('status   - Show UI status');
+  print('time     - Show current time');
+  print('about    - Show project info');
+  print('modules  - Show demo modules');
+  print('whoami   - Show current user');
+ },
+
+ status:()=>{
+  print('[OK] BLUE HACKER HUB is running.');
+  print('[INFO] Local demo environment.');
+ },
+
+ time:()=>{
+  print(new Date().toString());
+ },
+
+ about:()=>{
+  print('BLUE HACKER HUB v1.0.0');
+  print('Built with HTML CSS JavaScript.');
+ },
+
+ whoami:()=>{
+  print('operator@bluehub');
+ },
+
+ modules:()=>{
+  print('Core Engine: ACTIVE');
+  print('Matrix Background: ACTIVE');
+  print('Terminal: ACTIVE');
+  print('Network Visualizer: DEMO');
+ }
+};
+
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const cmd=input.value.trim().toLowerCase();
+ if(!cmd)return;
+
+ print('root@bluehub:~$ '+cmd);
+
+ if(cmd==='clear') {
+  terminal.innerHTML='';
+ } else if(commands[cmd]) {
+  commands[cmd]();
+ } else {
+  print('[ERROR] Unknown command: '+cmd);
+  print('Type "help" for available commands.');
+ }
+
+ input.value='';
+});
+
+/* MODULE CONTROL */
+
+function toggleModule(button) {
+ const enabled=button.textContent==='ENABLE';
+
+ button.textContent=enabled?'DISABLE':'ENABLE';
+
+ button.style.color=enabled?'var(--blue)':'#00ffa6';
+
+ button.closest('.module').querySelector('.module-name').style.opacity=
+ enabled?'1':'.45';
+}
+
+/* NETWORK */
+
+function updateNetwork() {
+ const online=navigator.onLine;
+
+ document.getElementById('networkState').textContent=
+ online?'ONLINE':'OFFLINE';
+
+ document.getElementById('networkType').textContent=
+ navigator.connection?.effectiveType?.toUpperCase()||'UNKNOWN';
+
+ document.getElementById('networkInfo').textContent=
+ 'Browser connection: '+(online?'Connected':'Disconnected')+
+ ' | Effective type: '+
+ (navigator.connection?.effectiveType||'Not available');
+}
+
+window.addEventListener('online',updateNetwork);
+window.addEventListener('offline',updateNetwork);
+updateNetwork();
+
+/* MATRIX */
+
+const canvas=document.getElementById('matrix');
+const ctx=canvas.getContext('2d');
+
+let matrixEnabled=true;
+let drops=[];
+let matrixFrame;
+
+function resizeMatrix() {
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ drops=Array(Math.ceil(canvas.width/18)).fill(0);
+}
+
+function drawMatrix() {
+ if(!matrixEnabled)return;
+
+ ctx.fillStyle='rgba(5,9,16,.12)';
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle='#00bfff';
+ ctx.font='14px monospace';
+
+ drops.forEach((y,i)=>{
+  const char=String.fromCharCode(0x30A0+Math.random()*96);
+  ctx.fillText(char,i*18,y*18);
+
+  if(y*18>canvas.height&&Math.random()>.975) {
+   drops[i]=0;
+  }
+
+  drops[i]++;
+ });
+
+ matrixFrame=requestAnimationFrame(drawMatrix);
+}
+
+function setMatrix(enabled) {
+ matrixEnabled=enabled;
+
+ if(enabled) {
+  cancelAnimationFrame(matrixFrame);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawMatrix();
+ } else {
+  cancelAnimationFrame(matrixFrame);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+}
+
+window.addEventListener('resize',resizeMatrix);
+resizeMatrix();
+drawMatrix();
+
+/* SCANLINE */
+
+function toggleScanline(enabled) {
+ let style=document.getElementById('scanStyle');
+
+ if(enabled) {
+  if(!style) {
+   style=document.createElement('style');
+   style.id='scanStyle';
+   style.textContent=`
+    body:after {
+     content:"";
+     position:fixed;
+     inset:0;
+     z-index:99;
+     pointer-events:none;
+     background:repeating-linear-gradient(
+      transparent 0px,
+      transparent 3px,
+      rgba(0,191,255,.035) 4px
+     );
+    }
+   `;
+   document.head.appendChild(style);
+  }
+ } else if(style) {
+  style.remove();
+ }
+}
+
+/* RESET */
+
+function resetSettings() {
+ document.querySelectorAll('#settings input[type=checkbox]')
+ .forEach((checkbox,index)=>{
+  checkbox.checked=index!==2;
+ });
+
+ setMatrix(true);
+ toggleScanline(false);
+
+ document.documentElement.style.setProperty(
+  '--glow','0 0 20px rgba(0,191,255,.16)'
+ );
+}
+
+</script>
+
+</body>
+</html>
